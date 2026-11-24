@@ -1,5 +1,7 @@
 import type { Role } from "./types";
 
+export type { Role };
+
 // API base URL. Override with VITE_API_BASE_URL if the backend ever moves. (No trailing slash.)
 const BASE = (
   (import.meta.env["VITE_API_BASE_URL"] as string | undefined) ??

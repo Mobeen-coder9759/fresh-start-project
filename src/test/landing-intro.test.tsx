@@ -32,7 +32,7 @@ function renderLanding() {
 
 function expectFinal(container: HTMLElement) {
   expect(container.querySelector("video")).toBeNull();
-  expect(screen.getByRole("textbox", { name: "Email" })).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Username" })).toBeVisible();
 }
 
 describe("Single intro transition", () => {
@@ -78,7 +78,7 @@ describe("Single intro transition", () => {
   it("removes skip listeners so final form typing never restarts the transition", () => {
     const { container } = renderLanding();
     fireEvent.keyDown(window, { key: "Enter" });
-    fireEvent.keyDown(screen.getByRole("textbox", { name: "Email" }), { key: "a" });
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Username" }), { key: "a" });
     fireEvent.mouseDown(window);
     expect(pause).toHaveBeenCalledTimes(1);
     expectFinal(container);
