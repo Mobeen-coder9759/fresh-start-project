@@ -241,9 +241,13 @@ describe("endpoints", () => {
       username: "n.u",
       password: "long-password-1",
       name: "N",
+      email: "n.u@example.com",
       role: "staff",
     });
     expect(lastCall().init.method).toBe("POST");
+    expect(JSON.parse(lastCall().init.body as string)).toMatchObject({
+      email: "n.u@example.com",
+    });
 
     const dto = { appointment_value: 1, hourly_cost: 2, minutes_per_booking: 3, timezone: "UTC" };
     fetchMock.mockResolvedValueOnce(reply({ data: dto }));

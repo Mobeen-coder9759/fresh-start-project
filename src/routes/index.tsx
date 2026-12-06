@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEve
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { authApi, errorText } from "@/lib/api";
-import toothFinal from "@/assets/tooth-final.png.asset.json";
+import { Eye, EyeOff } from "lucide-react";
 
 const INTRO_URL = "https://res.cloudinary.com/r3pb56d2/video/upload/v1792228923/Tooth_Final.mp4";
 
@@ -87,6 +87,7 @@ export function Landing() {
   const [stage, setStage] = useState<Stage>("intro");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -147,12 +148,17 @@ export function Landing() {
 
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-photo outline-none">
-      <img
-        src={toothFinal.url}
-        alt=""
+      <div
         aria-hidden="true"
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 bg-gradient-to-br from-sky-100 via-slate-50 to-indigo-100"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -left-32 -top-40 size-[36rem] rounded-full bg-cyan-200/30 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-48 -right-32 size-[38rem] rounded-full bg-blue-300/30 blur-3xl"
       />
 
       {stage === "intro" && (
@@ -168,7 +174,7 @@ export function Landing() {
             preload="auto"
             onEnded={finishIntro}
             onError={finishIntro}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full scale-90 object-contain"
           />
           <div data-intro-layer className="pointer-events-none absolute inset-x-0 bottom-12 flex justify-center px-4">
             <p className="signin-skip text-center text-sm">Press Enter or click anywhere to skip intro</p>
@@ -201,16 +207,31 @@ export function Landing() {
               placeholder="Username or email"
               className={inputCls}
             />
-            <input
-              type="password"
-              aria-label="Password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className={inputCls}
-            />
+            <div className="relative">
+              <input
+                type={passwordVisible ? "text" : "password"}
+                aria-label="Password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                className={`${inputCls} pr-12`}
+              />
+              <button
+                type="button"
+                aria-label={passwordVisible ? "Hide password" : "Show password"}
+                aria-pressed={passwordVisible}
+                onClick={() => setPasswordVisible((visible) => !visible)}
+                className="absolute inset-y-0 right-3 flex items-center text-ink/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signin-neon"
+              >
+                {passwordVisible ? (
+                  <EyeOff aria-hidden="true" size={18} />
+                ) : (
+                  <Eye aria-hidden="true" size={18} />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="mt-4 flex items-center justify-between text-sm">

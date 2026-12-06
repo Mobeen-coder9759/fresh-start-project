@@ -162,7 +162,7 @@ const qs = (p: Record<string, string | number | undefined | null>) => {
 
 // ---- Types ----
 export type User = { id: number; clinic_id: number; role: Role; username: string; name: string };
-export type ManagedUser = User & { is_active: boolean; created_at: string };
+export type ManagedUser = User & { email?: string | null; is_active: boolean; created_at: string };
 export type ClinicSettingsDto = {
   appointment_value: number;
   hourly_cost: number;
@@ -260,7 +260,7 @@ export const authApi = {
 // ---- Users (admin only) ----
 export const usersApi = {
   list: () => request<{ data: ManagedUser[] }>("/auth/users").then((r) => r.data),
-  create: (p: { username: string; password: string; name: string; role: Role }) =>
+  create: (p: { username: string; password: string; name: string; email: string; role: Role }) =>
     request<{ user: ManagedUser }>("/auth/users", { method: "POST", body: p }).then((r) => r.user),
   update: (id: number, p: { role?: Role; is_active?: boolean; name?: string }) =>
     request<{ user: ManagedUser }>(`/auth/users/${id}`, { method: "PATCH", body: p }).then(

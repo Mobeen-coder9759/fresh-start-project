@@ -75,6 +75,23 @@ describe("Single intro transition", () => {
     fireEvent.ended(video);
     expectFinal(container);
   });
+  it("allows the sign-in password to be shown and hidden", () => {
+    renderLanding();
+    const password = screen.getByLabelText("Password");
+    expect(password).toHaveAttribute("type", "password");
+    fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+    expect(password).toHaveAttribute("type", "text");
+    fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+    expect(password).toHaveAttribute("type", "password");
+  });
+  it("fits the intro video without cropping its frame", () => {
+    const { container } = renderLanding();
+    expect(container.querySelector("video")).toHaveClass("object-contain", "scale-90");
+  });
+  it("does not render a broken external background image", () => {
+    const { container } = renderLanding();
+    expect(container.querySelector("img")).toBeNull();
+  });
   it("removes skip listeners so final form typing never restarts the transition", () => {
     const { container } = renderLanding();
     fireEvent.keyDown(window, { key: "Enter" });

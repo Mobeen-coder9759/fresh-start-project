@@ -44,7 +44,13 @@ function SettingsPage() {
 
   const [usersList, setUsersList] = useState<ManagedUser[]>([]);
   const [userError, setUserError] = useState<string | null>(null);
-  const [newUser, setNewUser] = useState({ name: "", username: "", password: "", role: "staff" as Role });
+  const [newUser, setNewUser] = useState({
+    name: "",
+    username: "",
+    email: "",
+    password: "",
+    role: "staff" as Role,
+  });
 
   const [savedSettings, setSavedSettings] = useState({
     appointment_value: 180,
@@ -88,17 +94,24 @@ function SettingsPage() {
 
   const addUser = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newUser.name.trim() || !newUser.username.trim() || !newUser.password) return;
+    if (
+      !newUser.name.trim() ||
+      !newUser.username.trim() ||
+      !newUser.email.trim() ||
+      !newUser.password
+    )
+      return;
     setUserError(null);
     try {
       const created = await usersApi.create({
         name: newUser.name.trim(),
         username: newUser.username.trim(),
+        email: newUser.email.trim(),
         password: newUser.password,
         role: newUser.role,
       });
       setUsersList((prev) => [...prev, created]);
-      setNewUser({ name: "", username: "", password: "", role: "staff" });
+      setNewUser({ name: "", username: "", email: "", password: "", role: "staff" });
     } catch (err) {
       setUserError(errorText(err));
     }
@@ -210,6 +223,17 @@ function SettingsPage() {
               value={newUser.username}
               onChange={(e) => setNewUser({ ...newUser, username: e.target.value })}
               placeholder="Username"
+              className="dn-input h-10 px-3 text-sm text-dn-ink"
+            />
+          </label>
+          <label className="flex flex-1 flex-col gap-1 text-xs text-dn-ink-muted">
+            Email
+            <input
+              type="email"
+              required
+              value={newUser.email}
+              onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+              placeholder="employee@example.com"
               className="dn-input h-10 px-3 text-sm text-dn-ink"
             />
           </label>

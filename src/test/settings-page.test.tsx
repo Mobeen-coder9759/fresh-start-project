@@ -39,6 +39,7 @@ function fakeServer(input: string, init: RequestInit = {}) {
       role: body.role,
       username: body.username,
       name: body.name,
+      email: body.email,
       is_active: true,
       created_at: "now",
     };
@@ -137,6 +138,7 @@ describe("Settings page (real API, no mock data)", () => {
     await screen.findByText("Staff A");
     fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "New Hire" } });
     fireEvent.change(screen.getByLabelText("New username"), { target: { value: "new.hire" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "new.hire@example.com" } });
     fireEvent.change(screen.getByLabelText("New password"), {
       target: { value: "long-password-123" },
     });
@@ -145,10 +147,12 @@ describe("Settings page (real API, no mock data)", () => {
     expect(calls.find((c) => c.method === "POST")?.body).toEqual({
       name: "New Hire",
       username: "new.hire",
+      email: "new.hire@example.com",
       password: "long-password-123",
       role: "staff",
     });
     expect(screen.getByLabelText("New password")).toHaveValue("");
+    expect(screen.getByLabelText("Email")).toHaveValue("");
   });
 
   it("loads clinic settings from the server and saves changes with PUT /settings", async () => {

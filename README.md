@@ -22,3 +22,17 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to Cloudflare Workers
+
+The TanStack Start frontend deploys to the `fresh-start-project` Worker. Its API
+continues to use the Heroku backend configured in `src/lib/api.ts`.
+
+```sh
+npm install
+npm run build
+npm run deploy
+```
+
+The Heroku backend must allow browser requests from the deployed frontend's
+origin in its CORS configuration.
