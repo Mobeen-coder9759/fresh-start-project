@@ -86,7 +86,8 @@ describe("Single intro transition", () => {
   });
   it("fits the intro video without cropping its frame", () => {
     const { container } = renderLanding();
-    expect(container.querySelector("video")).toHaveClass("object-contain", "scale-90");
+    expect(container.querySelector("video")).toHaveClass("object-contain");
+    expect(container.querySelector("video")).not.toHaveClass("scale-90");
   });
   it("does not render a broken external background image", () => {
     const { container } = renderLanding();
