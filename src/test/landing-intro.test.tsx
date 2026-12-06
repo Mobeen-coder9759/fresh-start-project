@@ -84,9 +84,14 @@ describe("Single intro transition", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
     expect(password).toHaveAttribute("type", "password");
   });
-  it("fills the intro screen while preserving the video's proportions", () => {
+  it("zooms the intro video out by 10% while keeping it full-screen", () => {
     const { container } = renderLanding();
-    expect(container.querySelector("video")).toHaveClass("h-full", "w-full", "object-cover");
+    expect(container.querySelector("video")).toHaveClass(
+      "h-full",
+      "w-full",
+      "scale-90",
+      "object-cover",
+    );
   });
   it("does not render a broken external background image", () => {
     const { container } = renderLanding();
